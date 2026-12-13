@@ -445,9 +445,19 @@ const A=(()=>{
   const init=()=>{ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.55;const comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination);
     music=ctx.createGain();music.gain.value=.8;music.connect(master);sfx=ctx.createGain();sfx.gain.value=.9;sfx.connect(master);
     noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=noise.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1};
-  const start=()=>{try{if(!ctx)init();ctx.resume();on=true;step=0;mood=want;next=ctx.currentTime+.08;music.gain.setValueAtTime(.8,ctx.currentTime);clearInterval(timer);timer=setInterval(tick,25);return true}catch(e){return false}};
-  const stop=()=>{on=false;clearInterval(timer);if(ctx){music.gain.setTargetAtTime(.0001,ctx.currentTime,.05);setTimeout(()=>{if(!on)ctx.suspend()},250)}};
+  // iOS Safari: Web Audio is silenced by the ring/silent switch unless the page also plays a media element,
+  // and the context only unlocks inside a tap. A looping silent <audio> + a 1-sample buffer fixes both.
+  let keep=null;const silentWav=()=>{const n=4000,b=new DataView(new ArrayBuffer(44+n*2)),w=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+    w(0,'RIFF');b.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,8000,true);b.setUint32(28,16000,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,'data');b.setUint32(40,n*2,true);
+    return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))};
+  const unlock=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+    try{if(!keep){keep=new Audio(silentWav());keep.loop=true;keep.setAttribute('playsinline','');keep.preload='auto'}const pr=keep.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}
+    try{const b=ctx.createBuffer(1,1,22050),src=ctx.createBufferSource();src.buffer=b;src.connect(ctx.destination);src.start(0)}catch(e){}};
+  const start=()=>{try{if(!ctx)init();unlock();ctx.resume();on=true;step=0;mood=want;next=ctx.currentTime+.08;music.gain.setValueAtTime(.8,ctx.currentTime);clearInterval(timer);timer=setInterval(tick,25);return true}catch(e){return false}};
+  const stop=()=>{on=false;clearInterval(timer);try{keep&&keep.pause()}catch(e){}if(ctx){music.gain.setTargetAtTime(.0001,ctx.currentTime,.05);setTimeout(()=>{if(!on)ctx.suspend()},250)}};
   document.addEventListener('visibilitychange',()=>{if(!ctx||!on)return;document.hidden?ctx.suspend():ctx.resume()});
+  // iOS can leave the context 'interrupted' (calls, lock screen): wake it on the next tap
+  document.addEventListener('pointerdown',()=>{if(ctx&&on&&ctx.state!=='running'){unlock();ctx.resume()}},true);
   const fx=f=>()=>{if(on&&ctx)f(ctx.currentTime+.01)};
   return{
     toggle:()=>on?(stop(),false):start(),isOn:()=>on,
