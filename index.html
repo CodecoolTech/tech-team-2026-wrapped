@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech Team 2026 Wrapped</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Manrope:wght@500;600;700&family=Jersey+10&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm, playful company-wide recap of the Tech Team's year, plain words for non-technical people
+   IDEA the Journey login meadow from the Q3 close film, a year passing over it as story cards
+   PICTURE the pixel forest and the bird, which flies to each card and pecks numbers open; seasons fall through the sky
+   COLOUR pink–peach dawn sky, plum ink, raspberry and apricot accents; night plum for the late cards
+   TYPE Nunito 900 titles, Manrope text, Jersey 10 for the numbers
+   LAYOUT one 9:16 story stage, full screen on a phone, centred on a plum field on desktop */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(120% 90% at 50% 100%,#502952 0%,#1c1935 60%,#120f24 100%);color:#f6e8f2;font:16px/1.5 Manrope,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;-webkit-tap-highlight-color:transparent}
+.stage{position:relative;width:min(100vw,460px,calc((100svh - 56px)*.5625));height:min(calc(100svh - 56px),818px);overflow:hidden;overflow:clip;border-radius:18px;background:linear-gradient(170deg,var(--sky1) 0%,color-mix(in srgb,var(--sky1) 45%,var(--sky2)) 55%,var(--sky2) 100%);color:var(--second);container-type:inline-size;user-select:none;touch-action:manipulation;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.hint{font-size:13px;color:#cdb8d4;margin:0}
+.hint b{color:#fddfe9;font-weight:700}
+@media(max-width:520px){body{gap:0}.stage{width:100vw;height:100%;border-radius:0;box-shadow:none}.hint{display:none}}
+.bar{position:absolute;z-index:6;top:10px;left:12px;right:12px;display:flex;gap:4px}
+.seg{flex:1;height:4px;background:color-mix(in srgb,var(--second) 22%,transparent)}
+.seg i{display:block;height:100%;width:0;background:var(--second)}
+.seg.done i{width:100%}
+@keyframes fill{to{width:100%}}
+.paused .seg i{animation-play-state:paused!important}
+.top{position:absolute;z-index:6;top:22px;left:14px;right:8px;display:flex;align-items:center;justify-content:space-between}
+.brand{font:800 14px Nunito,sans-serif}
+.pp{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--second)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.pp svg{width:16px;height:16px;shape-rendering:crispEdges}
+.pp .play{display:none}.paused .pp .play{display:block}.paused .pp .pause{display:none}
+.ctl{display:flex}
+.pp svg.big2{width:20px;height:20px}
+.snd .on{display:none}.snd[aria-pressed=true] .on{display:block}.snd[aria-pressed=true] .off{display:none}
+/* world */
+.sky{position:absolute;right:18%;bottom:96px;z-index:1;transition:transform 1.4s,opacity 1s}
+.moon{opacity:0;transform:translateY(60px)}
+.night .sun{opacity:0;transform:translateY(120px)}
+.night .moon{opacity:1;transform:none}
+.fx{position:absolute;inset:0;z-index:1;pointer-events:none}
+.fx i{position:absolute;top:-12px;width:6px;height:6px;opacity:0}
+.s-snow .fx i{background:#fff;animation:fall linear infinite}
+.s-bloom .fx i{background:#e793b4;animation:fall linear infinite}
+.s-sun .fx i{background:var(--accent);top:auto;bottom:150px;animation:rise linear infinite}
+.s-leaf .fx i{background:#d9783a;animation:fall linear infinite}
+.s-leaf .fx i:nth-child(3n){background:#a83b56}
+.s-star .fx i{background:#fddfe9;animation:twinkle ease-in-out infinite}
+@keyframes fall{0%{opacity:0;transform:translate(0,0)}10%{opacity:.9}100%{opacity:.9;transform:translate(30px,105cqh)}}
+@keyframes rise{0%{opacity:0;transform:translate(0,0)}20%{opacity:.8}100%{opacity:0;transform:translate(-14px,-60cqh)}}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+.forest{position:absolute;left:0;right:0;bottom:44px;z-index:2}
+.forest svg{position:absolute;bottom:0}
+.strip{position:absolute;left:0;right:0;bottom:0;height:44px;z-index:2;background:var(--g1);border-top:5px solid var(--g2)}
+.strip::before{content:'';position:absolute;left:0;right:0;top:-10px;height:5px;background:repeating-linear-gradient(90deg,var(--g2) 0 15px,transparent 15px 20px,var(--gd) 20px 25px,transparent 25px 30px)}
+.jt-1{fill:var(--t1)}.jt-2{fill:var(--t2)}.jt-3{fill:var(--t3)}.jt-4{fill:var(--t4)}.jt-5{fill:var(--t5)}.jt-k{fill:var(--tk)}
+.jb-k,.jb-wing{fill:var(--bird)}.jb-w{fill:#faf6f3}.jb-o{fill:#ff8f3d}.jb-f{fill:var(--feet)}
+#bsvg{overflow:visible}.ow-k{fill:#9a6a4c}.ow-b{fill:#e6c49c}.ow-e{fill:#ffe08a}.ow-p{fill:#1d121f}.owl-g .eyes{filter:drop-shadow(0 0 2px #ffd86a)}
+.owl-g{display:none}.owl .owl-g{display:inline}.owl .b-body,.owl .wing{display:none}
+.owl .owl-g{animation:poof .45s steps(3)}@keyframes poof{0%{opacity:0;transform:translateY(-8px) scale(.6)}}
+.owl-g .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:owlblink 4s steps(1) infinite}
+@keyframes owlblink{0%,92%{transform:none}93%,97%{transform:scaleY(.2)}}
+.js-a{fill:var(--sun)}.js-b{fill:var(--sunhi)}.js-c{fill:var(--sunlo)}.js-m{fill:var(--sun)}
+.bird{position:absolute;left:0;top:0;z-index:5;pointer-events:none}
+.bird svg{display:block;overflow:visible}
+.bird .wing{transform:translateY(6px)}
+.bird.fly .wing{animation:flap .22s linear infinite}
+@keyframes flap{0%,100%{transform:translateY(-8px) rotate(-35deg)}50%{transform:translateY(-8px) rotate(35deg)}}
+.zz{position:absolute;left:30px;top:-26px;font:400 22px 'Jersey 10',monospace;color:var(--second);opacity:0}
+.sleep .zz{animation:zz 2s ease-in-out infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,6px)}40%{opacity:1}100%{opacity:0;transform:translate(12px,-14px)}}
+.tap{position:absolute;bottom:0;left:0;right:0;z-index:3;margin:0;line-height:40px;text-align:center;font:700 14px Manrope,sans-serif;color:#fddfe9;visibility:hidden}
+/* cards */
+.card{position:absolute;z-index:4;left:0;right:0;top:72px;bottom:190px;padding:0 22px;display:flex;flex-direction:column;justify-content:center;gap:12px;opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .45s,transform .45s,visibility 0s .45s}
+.card.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .45s}
+.card.back{transform:translateX(-24px)}
+/* card change: frame flash */
+.tfx{position:absolute;inset:0;pointer-events:none;border-radius:inherit}
+.tframe{z-index:21;opacity:0}
+.tframe.go{animation:frame .75s steps(1) both}
+@keyframes frame{0%{opacity:1;box-shadow:inset 0 0 0 6px var(--accent),inset 0 0 0 10px color-mix(in srgb,var(--main) 60%,transparent)}
+  22%{opacity:1;box-shadow:inset 0 0 0 4px var(--main)}
+  40%{opacity:0}
+  58%{opacity:1;box-shadow:inset 0 0 0 3px var(--accent)}
+  80%,100%{opacity:0}}
+
+.k{margin:0;font:800 15px Nunito,sans-serif;color:var(--main)}
+h1,h2{margin:0;font-family:Nunito,sans-serif;font-weight:900;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(46px,17cqw,78px)}
+h2{font-size:clamp(27px,8.2cqw,38px)}
+.lead{margin:0;font-size:max(15px,3.6cqw);font-weight:600;line-height:1.4;color:color-mix(in srgb,var(--second) 80%,var(--ground))}
+.big{font:400 clamp(73px,26.8cqw,127px)/.9 'Jersey 10',monospace;font-variant-numeric:tabular-nums;color:var(--main);white-space:nowrap}
+.box{background:color-mix(in srgb,var(--ground) 62%,#fff);border:3px solid var(--second);box-shadow:6px 6px 0 color-mix(in srgb,var(--second) 28%,transparent);padding:12px 14px}
+.night .box,.night .btn.ghost,.night .egg-slot{background:color-mix(in srgb,var(--ground) 80%,#000)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.num{font:400 clamp(34px,11.6cqw,51px)/1 'Jersey 10',monospace;white-space:nowrap;color:var(--main)}
+.lbl{font-size:14px;font-weight:700;line-height:1.3;margin-top:4px}
+.mut{font-size:13px;font-weight:600;color:color-mix(in srgb,var(--second) 68%,var(--ground));margin:0}
+.btn{align-self:flex-start;font:800 16px Nunito,sans-serif;min-height:44px;padding:0 18px;cursor:pointer;color:var(--ground);background:var(--main);border:3px solid var(--second);box-shadow:4px 4px 0 color-mix(in srgb,var(--second) 28%,transparent)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 color-mix(in srgb,var(--second) 28%,transparent)}
+.btn.ghost{color:var(--second);background:color-mix(in srgb,var(--ground) 62%,#fff)}
+.btn[hidden]{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0;list-style:none}
+.chips li{font-size:13px;font-weight:700;padding:5px 9px;background:color-mix(in srgb,var(--ground) 62%,#fff);border:2px solid var(--second)}
+.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.list li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;font-size:max(14px,3.4cqw);font-weight:600;line-height:1.35}
+.list li::before{content:'';width:8px;height:8px;margin-top:6px;background:var(--main)}
+/* guess slider */
+.guess{display:flex;flex-direction:column;gap:10px}
+.gv{font:400 clamp(54px,18.3cqw,78px)/1 'Jersey 10',monospace;color:var(--second)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;background:color-mix(in srgb,var(--second) 20%,transparent)}
+input[type=range]::-moz-range-track{height:10px;background:color-mix(in srgb,var(--second) 20%,transparent)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-9px;background:var(--main);border:3px solid var(--second)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:0;background:var(--main);border:3px solid var(--second)}
+.scale{position:relative;height:30px;border-top:3px solid var(--second)}
+.mark{position:absolute;top:-12px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font:700 13px Manrope,sans-serif;white-space:nowrap}
+.mark::before{content:'';width:4px;height:12px;background:currentColor}
+.mark.you{color:color-mix(in srgb,var(--second) 60%,var(--ground))}
+.mark.real{color:var(--main);opacity:0;transition:left 1s,opacity .3s}
+.revealed .mark.real{opacity:1}
+/* pecking seeds */
+.seeds{display:grid;gap:12px}
+.seed{position:relative;display:grid;grid-template-columns:minmax(0,1fr);text-align:left;cursor:pointer;color:var(--second);font:inherit}
+.seed .num{visibility:hidden}
+.seed.open .num{visibility:visible}
+.seed .cover{position:absolute;left:12px;top:4px;display:flex;gap:6px;align-items:flex-end;height:48px}
+.seed .pile svg{display:block;transform-origin:50% 100%}
+.seed:hover .pile svg{animation:jiggle .5s steps(3)}
+@keyframes jiggle{33%{transform:rotate(-4deg)}66%{transform:rotate(4deg)}}
+.so{fill:#6b3e2e}.sy{fill:#f0b84f}.st{fill:#d98f3a}.sh{fill:#fff3d6}.sg{fill:color-mix(in srgb,var(--second) 22%,transparent)}
+.seed .cover b{font:700 14px Manrope,sans-serif;margin-left:6px;color:color-mix(in srgb,var(--second) 70%,var(--ground))}
+.seed.open .cover{display:none}
+/* attendance grid */
+.seats{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}
+.seats i{aspect-ratio:1;background:color-mix(in srgb,var(--second) 14%,transparent);transition:background .2s}
+.on .seats i.p{background:var(--main)}
+/* milestones */
+.window{position:relative;padding:0;overflow:hidden;transition:transform .9s cubic-bezier(.5,0,.8,.4),opacity .9s}
+.window .tb{display:flex;gap:6px;padding:8px 10px;background:var(--second);color:var(--ground);font:400 17px 'Jersey 10',monospace}
+.window .tb i{width:10px;height:10px;background:var(--ground)}
+.window .bd{padding:14px}
+.gone{transform:translate(40px,60cqh) rotate(18deg);opacity:0}
+.crt{align-self:center;width:min(70%,236px);margin:24px auto 4px;position:relative}
+.crt .bezel{position:relative;background:#efe0cc;padding:12px 12px 22px;box-shadow:0 0 0 3px var(--second),6px 6px 0 3px color-mix(in srgb,var(--second) 35%,transparent)}
+.crt .scr{position:relative;aspect-ratio:4/3;background:#1d121f;overflow:hidden;box-shadow:inset 0 0 0 3px #c9b49c}
+.crt .scr::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,0,.22) 2px 3px);pointer-events:none}
+.crt .img{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:radial-gradient(circle at 50% 45%,#5a3560,#341f3a);color:#ffd89a;text-shadow:0 0 8px rgba(255,180,106,.55)}
+.crt .img span{font:400 clamp(30px,10cqw,42px)/1 'Jersey 10',monospace}
+.crt .img small{font:400 18px 'Jersey 10',monospace;opacity:.85}
+.crt .cur{font-style:normal;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.crt .pwr{position:absolute;right:12px;bottom:5px;width:18px;height:11px;background:#d9c6ae;box-shadow:0 0 0 2px var(--second),inset -2px -2px 0 #b9a58c}
+.crt.off .pwr{box-shadow:0 0 0 2px var(--second),inset 2px 2px 0 #b9a58c}
+.crt .led{position:absolute;right:38px;bottom:8px;width:6px;height:6px;background:#7bd389;box-shadow:0 0 6px #7bd389}
+.crt .neck{width:26%;height:9px;margin:3px auto 0;background:#d9c6ae;box-shadow:0 0 0 3px var(--second)}
+.crt .foot{width:56%;height:8px;margin:3px auto 0;background:#efe0cc;box-shadow:0 0 0 3px var(--second)}
+.crt.off .img{animation:crtoff .7s ease-in forwards}
+.crt.off .led{background:#6b3e2e;box-shadow:none;transition:background .3s .6s}
+@keyframes crtoff{0%{transform:none;filter:brightness(1)}35%{transform:scale(1,.015);filter:brightness(3)}70%{transform:scale(.03,.015);filter:brightness(4)}100%{transform:scale(0,0);opacity:0}}
+#j2box .lead{margin:0}#j2box .j3{margin-top:8px}
+@media(max-height:700px){.crt{width:min(62%,190px);margin-top:20px}}
+.j3{display:none}
+.bye .j3{display:block;animation:pop .5s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.stampwrap{position:relative}
+.stampwrap{margin-bottom:22px;margin-top:26px}
+.stamp{position:absolute;right:4px;bottom:-26px;padding:4px 12px;border:4px solid var(--main);color:var(--main);font:400 29px 'Jersey 10',monospace;letter-spacing:.04em;background:color-mix(in srgb,var(--ground) 70%,#fff);transform:rotate(-10deg) scale(2.6);opacity:0;pointer-events:none}
+.stamped .stamp{animation:stamp .35s cubic-bezier(.3,1.6,.6,1) forwards}
+@keyframes stamp{to{opacity:1;transform:rotate(-10deg) scale(1)}}
+/* eggs */
+.eggs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.egg-slot{position:relative;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:var(--second);font:inherit;padding:12px}
+.egg-slot svg{shape-rendering:crispEdges}
+.egg-slot .tapme{font:700 14px Manrope,sans-serif}
+.egg-slot.shake svg{animation:wig .12s linear 5}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.egg-slot .app{display:none;text-align:left;align-self:stretch}
+.egg-slot.open .app{display:block;animation:pop .45s ease-out}
+.egg-slot.open svg,.egg-slot.open .tapme{display:none}
+.app b{display:block;font:900 22px Nunito,sans-serif;color:var(--main)}
+.app span{display:block;font-size:13px;font-weight:600;line-height:1.35;margin-top:4px}
+.app em{display:block;font-style:normal;font-size:12px;font-weight:800;margin-top:6px;color:color-mix(in srgb,var(--second) 65%,var(--ground))}
+/* quarter quiz */
+.qcard{min-height:92px;display:flex;align-items:center;font:800 clamp(19px,6cqw,25px)/1.2 Nunito,sans-serif}
+.qbtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.qb{min-height:56px;font:400 27px 'Jersey 10',monospace;cursor:pointer;color:var(--second);background:color-mix(in srgb,var(--ground) 62%,#fff);border:3px solid var(--second)}
+.qb.right{background:var(--main);color:#fff}
+.qb.wrong{opacity:.4}
+.qmsg{min-height:2.8em;margin:0;font-size:14px;font-weight:700}
+/* seasons */
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tab{min-height:48px;cursor:pointer;font:800 14px/1.1 Nunito,sans-serif;color:var(--second);background:color-mix(in srgb,var(--ground) 62%,#fff);border:3px solid var(--second);padding:4px}
+.tab small{display:block;font:400 15px 'Jersey 10',monospace}
+.tab[aria-selected=true]{background:var(--second);color:var(--ground)}
+/* compare bars */
+.cmp{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;font-weight:700}
+.row .tr{height:22px;background:color-mix(in srgb,var(--second) 10%,transparent)}
+.row .tr b{display:block;height:100%;width:0;background:var(--main);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.on .row .tr b{width:var(--v)}
+.row .v{font:400 22px 'Jersey 10',monospace;color:var(--main);white-space:nowrap}
+/* game */
+.game{position:relative;height:clamp(250px,72cqw,340px);border:0;box-shadow:none;overflow:hidden;touch-action:none}
+.game .px{position:absolute;top:-46px;padding:8px;cursor:pointer;animation:drop linear forwards}
+.game .px svg{display:block;pointer-events:none}
+.eo{fill:var(--second)}.ee{fill:#fdf3e6}.es{fill:var(--accent)}
+.gold .ee{fill:#f5b06a}.gold .es{fill:#fff4c9}
+@keyframes drop{to{transform:translateY(calc(var(--fh,240px) + 30px))}}
+.bi{position:relative}
+.game .plus{position:absolute;font:400 22px 'Jersey 10',monospace;color:var(--main);pointer-events:none;animation:up .6s ease-out forwards}
+@keyframes up{to{opacity:0;transform:translateY(-24px)}}
+.game .prod{position:absolute;left:0;right:0;bottom:0;height:26px;display:grid;place-items:center;background:var(--second);color:var(--ground);font:400 17px 'Jersey 10',monospace}
+.game .center{position:absolute;inset:0 0 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:10px}
+.score{display:flex;justify-content:space-between;font:400 22px 'Jersey 10',monospace}
+.src{font-size:13px;line-height:1.4;margin:0;color:color-mix(in srgb,var(--second) 70%,var(--ground))}
+h2.fin{font-size:clamp(40px,13cqw,60px);line-height:1.05}
+.yr{display:inline-block;margin-top:14px;font:400 1.35em/1 'Jersey 10',monospace;color:var(--accent);text-shadow:0 0 14px color-mix(in srgb,var(--accent) 55%,transparent)}
+.fw{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.fw i{position:absolute;width:6px;height:6px}
+@media(max-height:700px){.card{top:62px;bottom:160px;gap:9px}.lead{font-size:14px}.box{padding:9px 11px}.egg-slot{min-height:150px}.game{height:220px}}
+.polaroid{margin:22px 4px 0;align-self:center;width:min(100%,340px);padding:8px 8px 18px;background:#fdf3e6;box-shadow:4px 4px 0 var(--second),0 0 0 3px var(--second);transform:rotate(-2deg)}
+.polaroid img{display:block;width:100%;height:auto;aspect-ratio:1100/736;object-fit:cover;image-rendering:auto}
+.card.on .polaroid img{animation:develop 2.2s ease-out .35s backwards}
+@keyframes develop{0%{filter:brightness(1.35) saturate(.1) sepia(.35) contrast(.8)}60%{filter:brightness(1.1) saturate(.6) sepia(.15) contrast(.92)}}
+.heart{display:inline-block;width:1.1em;height:.95em;vertical-align:-.1em;color:#f07a9a;shape-rendering:crispEdges;animation:beat 1.4s steps(2) infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+@media(max-height:700px){.polaroid{width:min(100%,280px)}}
+@media(prefers-reduced-motion:reduce){.crt.off .img{animation:none;opacity:0}.crt .cur{animation:none}.card.on .polaroid img{animation:none}.fx,.tfx{display:none}.heart{animation:none}.card,.card.on,.row .tr b,.mark.real{transition:none}.stamped .stamp{animation:none;opacity:1;transform:rotate(-10deg)}}
+</style>
+</head>
+<body>
+<main class="stage s-sun" id="stage" aria-roledescription="story">
+  <div class="sky sun" id="sun"></div>
+  <div class="sky moon" id="moon"></div>
+  <div class="fx" id="fx"></div>
+  <div class="fw" id="fw" aria-hidden="true"></div>
+  <div class="tfx tframe" id="tframe" aria-hidden="true"></div>
+  <div class="forest" id="forest"></div>
+  <div class="strip"></div>
+  <div class="bar" id="bar"></div>
+  <div class="top">
+    <span class="brand">Tech Team · 2026 Wrapped</span>
+    <span class="ctl">
+    <button class="pp snd" id="snd" aria-label="Sound" aria-pressed="false">
+      <svg class="big2 off" viewBox="0 0 10 10"><rect x="0" y="3" width="2" height="4" fill="currentColor"/><rect x="2" y="2" width="1" height="6" fill="currentColor"/><rect x="3" y="1" width="1" height="8" fill="currentColor"/><rect x="4" y="0" width="1" height="10" fill="currentColor"/><rect x="6" y="3" width="1" height="1" fill="currentColor"/><rect x="7" y="4" width="1" height="2" fill="currentColor"/><rect x="8" y="6" width="1" height="1" fill="currentColor"/><rect x="8" y="3" width="1" height="1" fill="currentColor"/><rect x="6" y="6" width="1" height="1" fill="currentColor"/></svg>
+      <svg class="big2 on" viewBox="0 0 10 10"><rect x="0" y="3" width="2" height="4" fill="currentColor"/><rect x="2" y="2" width="1" height="6" fill="currentColor"/><rect x="3" y="1" width="1" height="8" fill="currentColor"/><rect x="4" y="0" width="1" height="10" fill="currentColor"/><rect x="6" y="4" width="1" height="2" fill="currentColor"/><rect x="7" y="2" width="1" height="1" fill="currentColor"/><rect x="8" y="3" width="1" height="4" fill="currentColor"/><rect x="7" y="7" width="1" height="1" fill="currentColor"/></svg>
+    </button>
+    <button class="pp" id="pp" aria-label="Pause or play">
+      <svg class="pause" viewBox="0 0 4 4"><rect x="0" y="0" width="1.3" height="4" fill="currentColor"/><rect x="2.7" y="0" width="1.3" height="4" fill="currentColor"/></svg>
+      <svg class="play" viewBox="0 0 4 4"><rect x="0" y="0" width="1" height="4" fill="currentColor"/><rect x="1" y=".5" width="1" height="3" fill="currentColor"/><rect x="2" y="1" width="1" height="2" fill="currentColor"/><rect x="3" y="1.5" width="1" height="1" fill="currentColor"/></svg>
+    </button>
+    </span>
+  </div>
+
+  <section class="card" id="intro" data-season="sun" data-d="6000">
+    <p class="k">Tech Team</p>
+    <h1>2026 Wrapped</h1>
+    <p class="lead">Our year in Journey, over the same little meadow. Tap along: some cards are waiting for you to play.</p>
+    <button class="btn ghost" id="sndIntro" data-ui>Turn the music on</button>
+  </section>
+
+  <section class="card" id="students" data-season="sun" data-wait>
+    <p class="k">Warm-up</p>
+    <h2>How many students learned in Journey this year?</h2>
+    <div class="guess" data-ui>
+      <div class="gv" id="gv">150</div>
+      <input type="range" id="slide" min="0" max="500" step="5" value="150" aria-label="Your guess">
+      <div class="scale"><span class="mark you" id="mYou" style="left:30%">you</span><span class="mark real" id="mReal" style="left:54.4%">272</span></div>
+      <button class="btn" id="lock">Lock in my guess</button>
+      <p class="lead" id="gmsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="card" id="peck" data-season="sun" data-wait>
+    <p class="k">Hidden in the seeds</p>
+    <h2>Tap a seed pile and the bird will dig it up</h2>
+    <div class="seeds" data-ui>
+      <button class="seed box" data-n="77782"><span class="cover"><span class="pile" aria-hidden="true" data-dy="12"></span><b>tap me</b></span><span class="num" data-count="77782">0</span><span class="lbl">assignments submitted by our students</span></button>
+      <button class="seed box" data-n="65091"><span class="cover"><span class="pile" aria-hidden="true" data-dy="12"></span><b>tap me</b></span><span class="num" data-count="65091">0</span><span class="lbl">learning tasks finished, start to end</span></button>
+      <button class="seed box" data-n="131"><span class="cover"><span class="pile" aria-hidden="true" data-dy="12"></span><b>tap me</b></span><span class="num" data-count="131" data-post=" days">0</span><span class="lbl">the longest learning streak, without a break</span></button>
+    </div>
+  </section>
+
+  <section class="card" id="classes" data-season="sun" data-d="8000">
+    <p class="k">In the classroom</p>
+    <div class="big" data-count="2442">0</div>
+    <h2>classes held, and the seats were full</h2>
+    <div class="seats" id="seats" aria-label="93 of 100 squares filled"></div>
+    <p class="lead">Out of every 100 seats, 93 had a student in them. 50 new learning groups started this year.</p>
+  </section>
+
+  <section class="card" id="j2" data-season="bloom" data-wait>
+    <p class="k">Milestone · Q2</p>
+    <h2>Goodbye, Journey 2</h2>
+    <div data-ui id="j2box">
+      <div class="crt" id="crt" data-perch>
+        <div class="bezel"><div class="scr"><div class="img"><span>Journey 2</span><small>2020–2026<i class="cur">_</i></small></div></div><i class="led"></i><i class="pwr" id="pwr" data-dy="6" title="Power"></i></div>
+        <div class="neck"></div><div class="foot"></div>
+      </div>
+      <p class="lead">Six years of classes, projects and exams. In Q2 it went read-only.</p>
+      <p class="lead j3"><b>Now:</b> one Journey for everyone. Students, mentors and admins, all in one place.</p>
+    </div>
+    <button class="btn" id="wave" data-ui>Wave goodbye</button>
+  </section>
+
+  <section class="card" id="grant" data-season="bloom" data-wait>
+    <p class="k">Milestone</p>
+    <h2>We completed the AI grant</h2>
+    <div class="box stampwrap" data-ui id="grantbox">
+      <span class="stamp">COMPLETED</span>
+      <ul class="chips">
+        <li>Frontdesk Bot</li><li>Advice Bot</li><li>Staff Bot</li><li>Interview Bot</li><li>Mentor Bot</li><li>Office Bot</li><li>Prompt Manager Service</li><li>Code Review Service</li><li>Acceptance Review Service</li><li>Editor Assistant</li><li>Tagging Service</li>
+      </ul>
+    </div>
+    <button class="btn" id="stampBtn" data-ui>Stamp it</button>
+  </section>
+
+  <section class="card" id="apps" data-season="sun" data-wait>
+    <p class="k">New this year</p>
+    <h2>Journey got two new siblings</h2>
+    <div class="eggs" data-ui>
+      <button class="egg box egg-slot" data-app="0" aria-label="Hatch the first app"><span class="eggsvg"></span><span class="tapme">tap to hatch</span>
+        <span class="app"><b>Timesheet</b><span>Students working on the job log their hours, and finance gets them automatically.</span><em>Live since Q3</em></span></button>
+      <button class="egg box egg-slot" data-app="1" aria-label="Hatch the second app"><span class="eggsvg"></span><span class="tapme">tap to hatch</span>
+        <span class="app"><b>Enroll</b><span>Collects partner and student details and writes the B2B contract by itself.</span><em>Live since Q4</em></span></button>
+    </div>
+  </section>
+
+  <section class="card" id="quarter" data-season="leaf" data-wait>
+    <p class="k">Which quarter? <span id="qn">1 / 4</span></p>
+    <div class="box qcard" id="qtext"></div>
+    <div class="qbtns" data-ui><button class="qb" data-q="1">Q1</button><button class="qb" data-q="2">Q2</button><button class="qb" data-q="3">Q3</button><button class="qb" data-q="4">Q4</button></div>
+    <p class="qmsg" id="qmsg" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="seasons" data-season="snow" data-d="12000">
+    <p class="k">The year in four seasons</p>
+    <div class="tabs" role="tablist" data-ui>
+      <button class="tab" role="tab" data-s="0" aria-selected="true">Winter<small>Q1</small></button>
+      <button class="tab" role="tab" data-s="1" aria-selected="false">Spring<small>Q2</small></button>
+      <button class="tab" role="tab" data-s="2" aria-selected="false">Summer<small>Q3</small></button>
+      <button class="tab" role="tab" data-s="3" aria-selected="false">Autumn<small>Q4</small></button>
+    </div>
+    <h2 id="sTitle"></h2>
+    <ul class="list" id="sList"></ul>
+  </section>
+
+  <section class="card" id="owls" data-season="star" data-night data-d="8000">
+    <p class="k">Night owls</p>
+    <div class="big" data-count="1267">0</div>
+    <h2>assignments arrived between midnight and 5 a.m.</h2>
+    <p class="lead">The busiest day of the whole year was 12 October, with 1,855 assignments submitted in a single day.</p>
+  </section>
+
+  <section class="card" id="weekend" data-season="sun" data-d="9000">
+    <p class="k">Weekends</p>
+    <h2>Our students worked weekends. We mostly didn't.</h2>
+    <div class="cmp">
+      <div class="row"><span>Students</span><span class="tr"><b style="--v:100%"></b></span><span class="v">6,057</span></div>
+      <div class="row"><span>Tech Team</span><span class="tr"><b style="--v:1.5%"></b></span><span class="v">33</span></div>
+    </div>
+    <p class="lead">Assignments students submitted on a Saturday or Sunday, against the code changes the Tech Team made on weekends all year.</p>
+    <button class="btn ghost" id="wake" data-ui>Wake the bird</button>
+  </section>
+
+  <section class="card" id="game" data-season="sun" data-wait>
+    <p class="k">Your turn</p>
+    <h2>Catch the eggs before they hit the ground</h2>
+    <div class="score"><span>Caught <b id="gs">0</b></span><span><b id="gt">10</b>s</span></div>
+    <div class="game box" id="field" data-ui>
+      <div class="center" id="gcenter"><p class="lead" id="gtxt" style="margin:0">10 seconds. Tap every falling egg. Golden ones are worth 3.</p><button class="btn" id="gstart" style="align-self:center">Start</button></div>
+      <div class="prod">Journey</div>
+    </div>
+  </section>
+
+  <section class="card" id="team" data-season="star" data-night data-d="11000">
+    <p class="k">Thank you</p>
+    <h2>And the team behind it</h2>
+    <figure class="polaroid" data-perch>
+      <img src="team.jpg" alt="Four members of the Tech Team in Christmas hats at a photo booth, under a starry backdrop" width="1100" height="736">
+    </figure>
+    <p class="lead">This year belongs to the whole team: the ones in the photo and the ones who were somewhere else when the shutter clicked. Thank you, all of you. And thanks to everyone who taught, learned and tested alongside us. <svg class="heart" viewBox="0 0 7 6" aria-label="love" role="img"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" fill="currentColor"/></svg></p>
+  </section>
+  <section class="card" id="end" data-season="star" data-night>
+    <p class="k">The Journey continues</p>
+    <h2 class="fin">See you<br>in <span class="yr" data-perch>2027</span></h2>
+    <p class="lead">New things are already growing in the meadow. Tap the sky and make a wish for next year.</p>
+    <button class="btn" id="again" data-ui>Watch again</button>
+  </section>
+
+  <div class="bird" id="bird"></div>
+  <p class="tap" id="tap">Tap to continue</p>
+</main>
+<p class="hint">Click or use the <b>arrow keys</b> to move · <b>space</b> or hold to pause · <b>M</b> for music</p>
+
+<script>
+{
+const ROWS=["           3","          535","           3","          234                     31331444","          2344                 33131132222","          234                 1112111222233","          2344               311121122222225                                3","        5523344             11111212212222245                               3","          2345             1321211212222224244                             234                11313","        2224445            1111112122222242445                            5234              133111232","        22334344          311111312222213244455                            234            1311121222325","        22233445          111112122331222444445                           22334          311111212222255","        5533444           311121221222224544435        33123              2234           311111322212425","        22233453          111112222222143454445      331121322            22445         11121222222242455","      22223333545         311222322122324344344     11112132225          2233444        31111222222224445","      22223334545         311212222224344444445    1311112312445          23344         31112132222243545","        22435435          132222222242534444455    1111122324235         2223353        11121222233344444","      55223334344          3222122242454443445     1112232242444        222333545       31213222124444454","      222233344444         3322212525444444454     3112222224444         2243535        11122222244434345","    222222333433554         32222424444444445      3122213244445        523331344       31232232434434445","      22223433445            332224435444455       1222222445535       52223314444       222122424445444","      332233344445            2224444444554        3322324434455      222233313355       322224244445355","    552233433444445            55455454454          33224444454        23233314445        2323244444545","    2222223334344445              45445              355454545        522324334444          524454545","  2222223333334344354              k5k                 45445          2222333134445           45555","          kkk                      k5k                  k5k          223222333434454           k5k","          k5k                      k5k                  k5k                k5k                 k5k","          k5k                      k5k                  k5k                k5k                 k5k","          kkkk                    kkkkk                kkkkk              kkkk                kkkkk"];
+const LIGHT={ground:'#fbd4da',main:'#a83b56',second:'#5a2a35',accent:'#f5b06a',sky1:'#fddee8',sky2:'#f7cb9e',t1:'#e793b4',t2:'#d9799f',t3:'#c9628f',t4:'#a83b56',t5:'#552b54',tk:'#6e2a3f',g1:'#7a2f4f',g2:'#552b54',gd:'#a83b56',bird:'#6e2a3f',feet:'#6e2a3f',sun:'#fcd9a4',sunhi:'#fdeacb',sunlo:'#f5b06a'};
+const DARK={ground:'#1c1935',main:'#f8b26a',second:'#f6e8f2',accent:'#fddfe9',sky1:'#181730',sky2:'#502952',t1:'#7d4a7c',t2:'#6b3a68',t3:'#552b54',t4:'#3a2145',t5:'#291733',tk:'#291733',g1:'#1a1028',g2:'#291733',gd:'#3a2145',bird:'#552b54',feet:'#f8b26a',sun:'#fddfe9',sunhi:'#f3f5ff',sunlo:'#e3c3d6'};
+const OWL=['.k.....k.','.kkkkkkk.','kEEkkkEEk','kEpkokpEk','.kbbbbbk.','.kbkbkbk.','..kbbbk..','...f.f...'];
+const BIRD=['..kkk....','.kkwkk...','okkkkkkk.','.kkkkkkkk','..kkkkk..','...f.f...'],WING=['....kk...','...kkk...'];
+const SUN=['..aaaa..','.abbaaa.','abbaaaac','abaaaacc','aaaaaacc','aaaaaccc','.aaaccc.','..cccc..'],MOON=['...bbb','..bb..','.bb...','.bb...','bbb...','bbb...','.bb...','.bbb..','..bbbb'];
+const EGG=['..eee..','.eeeee.','.eesee.','eeeeeee','eeeesee','eseeeee','eeeeeee','.eeeee.','..eee..'];
+const SEASONS=[
+  ['snow','Seven AI helpers moved in',['A mentor bot that answers students around the clock','Front desk, office and interview practice bots','Journey learned new languages and got a dark mode']],
+  ['bloom','Everything we planned, we delivered',['29 projects finished: 100% of the plan, plus 6 extras','Videos, PDFs and slides play right inside Journey','Journey 2 retired, one Journey for everyone']],
+  ['sun','New apps and a safer Journey',['The Timesheet app went live for students on the job','An ethical hacker tested Journey, and every finding was fixed','A brand-new home page for students and mentors']],
+  ['leaf','Journey opens up',['E-learning courses, with 150 Digital Leap licences','The Enroll app writes our B2B contracts','Outside candidates can now apply to job openings']]];
+const QUIZ=[['Journey got a dark mode',1],['Videos started playing right inside Journey',2],['A brand-new Journey home page went live',3],['E-learning courses arrived in Journey',4]];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],stage=$('#stage');
+// ---- sound: an original chiptune score, written in code (no audio files) ----
+const A=(()=>{
+  let ctx=null,master,music,sfx,noise,on=false,timer=0,step=0,next=0,mood='sun',want='sun';
+  const hz=m=>440*2**((m-69)/12);
+  const CH={D:[62,66,69],Bm:[59,62,66],G:[55,59,62],A:[57,61,64],Em:[52,55,59]};
+  // each mood: tempo, chord per bar, which parts play, and an original 4-bar tune [step, midi, sixteenths]
+  const M={
+    sun:{bpm:120,prog:['D','Bm','G','A'],arp:1,bass:1,drums:2,cut:2600,lead:[[0,81,2],[2,83,2],[4,86,4],[10,83,2],[12,81,4],[16,78,4],[20,81,2],[22,83,6],[28,81,4],[32,79,2],[34,83,2],[36,86,4],[42,88,2],[44,86,4],[48,85,4],[52,88,4],[56,81,8]]},
+    snow:{bpm:92,prog:['D','Bm','G','A'],arp:.5,bass:.5,drums:0,cut:1500,bell:[[0,86,8],[8,81,8],[16,83,8],[24,78,8],[32,79,8],[40,83,8],[48,85,8],[56,81,8]]},
+    bloom:{bpm:110,prog:['G','D','Em','A'],arp:1,bass:1,drums:1,cut:2200,lead:[[0,79,4],[4,83,2],[6,86,6],[12,83,4],[16,81,4],[20,78,2],[22,81,6],[28,74,4],[32,76,2],[34,79,2],[36,83,8],[44,79,4],[48,81,4],[52,85,4],[56,88,8]]},
+    leaf:{bpm:104,prog:['Bm','G','D','A'],arp:1,bass:1,drums:1,cut:1900,lead:[[0,78,4],[4,74,4],[8,71,8],[16,79,4],[20,74,4],[24,71,8],[32,78,2],[34,81,2],[36,86,8],[44,81,4],[48,76,4],[52,73,4],[56,76,8]]},
+    star:{bpm:76,prog:['D','D','G','A'],arp:0,bass:.5,drums:0,cut:900,pad:1,bell:[[0,86,6],[6,90,6],[12,93,4],[24,88,8],[32,86,6],[38,83,6],[48,85,6],[56,81,8]]}};
+  M.slow=Object.assign({},M.sun,{bpm:88,drums:1,cut:2000}); // same tune, slowed down for the last two cards
+  const env=(g,t,a,peak,d,end=.0001)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(end,t+a+d)};
+  const tone=(type,m,t,dur,vol,dest,cut)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=hz(m);let n=o;if(cut){const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=cut;o.connect(f);n=f}n.connect(g);g.connect(dest);env(g,t,.008,vol,dur);o.start(t);o.stop(t+dur+.05);return o};
+  const hit=(t,dur,vol,type,freq,dest)=>{const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;f.type=type;f.frequency.value=freq;s.connect(f);f.connect(g);g.connect(dest);env(g,t,.002,vol,dur);s.start(t);s.stop(t+dur+.05)};
+  const kick=(t,v)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);o.connect(g);g.connect(music);env(g,t,.003,v,.16);o.start(t);o.stop(t+.2)};
+  const play=(s,t)=>{
+    const bar=Math.floor(s/16)%4,i=s%16,P=M[mood],ch=CH[P.prog[bar]],sx=60/P.bpm/4,ls=s%64;
+    if(P.arp&&(P.arp===1||i%2===0))tone('square',ch[[0,1,2,1][i%4]]+12+(i>=8?12:0),t,.14,.035*(P.arp===1?1:.8),music,P.cut);
+    if(P.bass&&i%(P.bass===1?4:8)===0)tone('triangle',ch[0]-12+(i%8===4?12:0),t,sx*3.5,.16,music);
+    if(P.drums){if(i%8===0)kick(t,.5);if(i%8===4)hit(t,.09,.12,'bandpass',1800,music);if(P.drums===2&&i%2===1)hit(t,.03,.035,'highpass',7000,music);if(P.drums===1&&i%4===2)hit(t,.03,.03,'highpass',7000,music)}
+    if(P.pad&&i===0){ch.forEach(m=>{[-6,6].forEach(dt=>{const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();o.type='sawtooth';o.frequency.value=hz(m);o.detune.value=dt;f.type='lowpass';f.frequency.value=P.cut;o.connect(f);f.connect(g);g.connect(music);const d=sx*16;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.025,t+.5);g.gain.setValueAtTime(.025,t+d-.4);g.gain.exponentialRampToValueAtTime(.0001,t+d+.4);o.start(t);o.stop(t+d+.5)})})}
+    (P.lead||[]).forEach(([st,m,l])=>{if(st===ls)tone('square',m,t,sx*l*.9,.045,music,P.cut+800)});
+    (P.bell||[]).forEach(([st,m,l])=>{if(st===ls){tone('sine',m,t,sx*l+.6,.09,music);tone('sine',m+12,t,.4,.025,music)}})};
+  const tick=()=>{while(next<ctx.currentTime+.15){if(step%16===0&&want!==mood){mood=want}play(step,next);next+=60/M[mood].bpm/4;step++}};
+  const init=()=>{ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.55;const comp=ctx.createDynamicsCompressor();master.connect(comp);comp.connect(ctx.destination);
+    music=ctx.createGain();music.gain.value=.8;music.connect(master);sfx=ctx.createGain();sfx.gain.value=.9;sfx.connect(master);
+    noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=noise.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1};
+  const start=()=>{try{if(!ctx)init();ctx.resume();on=true;step=0;mood=want;next=ctx.currentTime+.08;music.gain.setValueAtTime(.8,ctx.currentTime);clearInterval(timer);timer=setInterval(tick,25);return true}catch(e){return false}};
+  const stop=()=>{on=false;clearInterval(timer);if(ctx){music.gain.setTargetAtTime(.0001,ctx.currentTime,.05);setTimeout(()=>{if(!on)ctx.suspend()},250)}};
+  document.addEventListener('visibilitychange',()=>{if(!ctx||!on)return;document.hidden?ctx.suspend():ctx.resume()});
+  const fx=f=>()=>{if(on&&ctx)f(ctx.currentTime+.01)};
+  return{
+    toggle:()=>on?(stop(),false):start(),isOn:()=>on,
+    mood:m=>{want=M[m]?m:'sun'},
+    hoot:fx(t=>{tone('sine',64,t,.22,.12,sfx);tone('sine',61,t+.32,.45,.12,sfx)}),
+    chirp:fx(t=>{tone('sine',100,t,.06,.08,sfx);tone('sine',95,t+.08,.08,.06,sfx)}),
+    whoosh:fx(t=>{const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();s.buffer=noise;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(500,t);f.frequency.exponentialRampToValueAtTime(2600,t+.6);s.connect(f);f.connect(g);g.connect(sfx);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.05,t+.25);g.gain.exponentialRampToValueAtTime(.0001,t+.75);s.start(t);s.stop(t+.8)}),
+    peck:fx(t=>{for(let k=0;k<3;k++)hit(t+k*.2+.08,.03,.18,'bandpass',3200,sfx)}),
+    ding:fx(t=>{tone('square',88,t,.12,.05,sfx,4000);tone('square',93,t+.09,.3,.05,sfx,4000)}),
+    boop:fx(t=>{tone('square',57,t,.12,.05,sfx,1200);tone('square',52,t+.12,.25,.05,sfx,1200)}),
+    stamp:fx(t=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(40,t+.2);o.connect(g);g.connect(sfx);env(g,t,.003,.6,.25);o.start(t);o.stop(t+.3);hit(t,.12,.25,'lowpass',1500,sfx)}),
+    crack:fx(t=>{for(let k=0;k<5;k++)hit(t+k*.11,.025,.15,'highpass',2500+k*300,sfx)}),
+    pop:fx(t=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.setValueAtTime(hz(76),t);o.frequency.exponentialRampToValueAtTime(hz(88),t+.08);o.connect(g);g.connect(sfx);env(g,t,.003,.05,.1);o.start(t);o.stop(t+.15)})};
+})();
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mixc=(a,b,p)=>{const A=hx(a),B=hx(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*p).toString(16).padStart(2,'0')).join('')};
+const runs=(rows,C,cls)=>{let s='';rows.forEach((r,y)=>{let x=0;while(x<r.length){const ch=r[x];let e=x;while(e<r.length&&r[e]===ch)e++;if(ch!==' '&&ch!=='.')s+=`<rect class="${cls(ch)}" x="${x*C}" y="${y*C}" width="${(e-x)*C}" height="${C}"/>`;x=e}});return s};
+const pix=(rows,C,cls)=>`<svg width="${rows[0].length*C}" height="${rows.length*C}" shape-rendering="crispEdges">${runs(rows,C,cls)}</svg>`;
+const SEEDPILE=(()=>{const W=27,H=14,g=[...Array(H)].map(()=>Array(W).fill('.'));const P=['.ooo.','oyyho','oyyyo','.ooo.'];
+  const S=[[8,0],[6,3],[10,3],[4,6],[8,6],[12,6],[2,9],[6,9],[10,9],[14,9],[20,9]];
+  S.forEach(([x,y],k)=>{const c=k%2?'t':'y';P.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='.')g[y+j][x+i]=ch==='y'?c:ch}))});
+  [[25,11],[17,12]].forEach(([x,y])=>{g[y][x]='o';g[y][x+1]='y'});
+  for(let x=1;x<W-1;x++)if(g[13][x]==='.')g[13][x]='g';return pix(g.map(r=>r.join('')),3,ch=>'s'+ch)})();
+document.querySelectorAll('.pile').forEach(el=>el.innerHTML=SEEDPILE);
+const EGG2=pix(['...ooo...','..oeeeo..','.oeeseeo.','.oeeeeeo.','oeeeeeseo','oeseeeeeo','oeeeeeeeo','oeeeseeeo','.oeeeeeo.','..ooooo..'],3,ch=>'e'+ch);
+$('#sun').innerHTML=pix(SUN,5,ch=>({a:'js-a',b:'js-b',c:'js-c'})[ch]);
+$('#moon').innerHTML=pix(MOON,5,()=>'js-m');
+$$('.eggsvg').forEach(e=>e.innerHTML=pix(EGG,10,ch=>ch==='s'?'js-c':'jb-w'));
+let night=0;
+const setMode=p=>{night=p;for(const k in LIGHT)stage.style.setProperty('--'+k,mixc(LIGHT[k],DARK[k],p))};
+setMode(0);
+const tweenMode=to=>{const from=night,t0=performance.now(),D=reduce?1:1400;const step=now=>{const q=Math.min(1,(now-t0)/D),e=q<.5?2*q*q:1-((-2*q+2)**2)/2;setMode(from+(to-from)*e);if(q<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const TREES=(()=>{const W=Math.max(...ROWS.map(r=>r.length));const occ=[];for(let x=0;x<W;x++)occ.push(ROWS.some(r=>r[x]&&r[x]!==' '));const segs=[];let a=-1;for(let x=0;x<=W;x++){if(occ[x]&&a<0)a=x;if(!occ[x]&&a>=0){segs.push([a,x]);a=-1}}
+  return segs.map(([s,e])=>{const rows=ROWS.map(r=>r.slice(s,e).padEnd(e-s));while(rows.length&&!rows[0].trim())rows.shift();const top=rows[0];let c=0,n=0;for(let i=0;i<top.length;i++)if(top[i]!==' '){c+=i;n++}return{rows,w:e-s,h:rows.length,topc:c/Math.max(1,n)+.5}})})();
+let perch={x:0,top:0};
+const lcg=seed=>{let s=(seed*9301+49297)%233280||1;return()=>{s=(s*9301+49297)%233280;return s/233280}};
+const drawForest=()=>{const W=stage.clientWidth,H=stage.clientHeight,C=H<700?3:4;const r=lcg(21);let x=-Math.round(r()*30),out='',prev=-1,big=0,got=null;
+  TREES.forEach((t,i)=>{if(t.w*t.h>TREES[big].w*TREES[big].h)big=i});const want=W*.72;
+  while(x<W){let i=Math.floor(r()*TREES.length);if(i===prev)i=(i+1)%TREES.length;if(!got&&x+TREES[big].w*C/2>want-30)i=big;const c=(i===big&&!got)?C:Math.max(2,C+[-1,0,0,1][Math.floor(r()*4)]);const T=TREES[i],w=T.w*c,h=T.h*c;
+    if(i===big&&!got)got={x:x+T.topc*c,top:h};out+=`<svg width="${w}" height="${h}" shape-rendering="crispEdges" style="left:${x}px">${runs(T.rows,c,ch=>ch==='k'?'jt-k':'jt-'+ch)}</svg>`;x+=w+Math.round(c*(1+r()*6));prev=i}
+  $('#forest').innerHTML=out;perch=got||{x:W*.7,top:80}};
+// bird
+const bird=$('#bird');
+bird.innerHTML=`<div class="bi"><span class="zz">z</span><svg width="36" height="32" viewBox="0 -8 36 32" shape-rendering="crispEdges" id="bsvg"><g class="b-body">${runs(BIRD,4,ch=>({k:'jb-k',w:'jb-w',o:'jb-o',f:'jb-f'})[ch])}</g><g class="owl-g" transform="translate(-5,-17.6) scale(1.3)">${runs(OWL.map(r=>r.replace(/[Ep]/g,'k')),4,ch=>({k:'ow-k',o:'jb-o',b:'ow-b',f:'jb-f'})[ch])}<g class="eyes">${runs(OWL.map(r=>r.replace(/[^Ep]/g,'.')),4,ch=>ch==='E'?'ow-e':'ow-p')}</g></g><g class="wing" style="transform-origin:18px 8px">${runs(WING,4,()=>'jb-wing')}</g></svg></div>`;
+const bi=bird.firstChild;
+let bx=null,by=null,flight=null,birdAt=null;
+const spot=el=>{const sr=stage.getBoundingClientRect();if(el){const r=el.getBoundingClientRect(),dy=+(el.getAttribute('data-dy')||0);return[r.left-sr.left+r.width/2-18,r.top-sr.top-32+dy]}return[perch.x-18,stage.clientHeight-44-perch.top-30]};
+const flyTo=(el,instant)=>new Promise(done=>{birdAt=el;const[x,y]=spot(el);const svg=$('#bsvg');
+  if(bx===null||instant||reduce){if(flight){flight.cancel();flight=null}bird.classList.remove('fly');bird.style.transform=`translate(${x}px,${y}px)`;bx=x;by=y;return done()}
+  if(Math.abs(x-bx)<2&&Math.abs(y-by)<2)return done();
+  svg.style.transform=x>bx?'scaleX(-1)':'none';
+  if(flight)flight.cancel();const mx=(bx+x)/2,my=Math.min(by,y)-70;
+  bird.classList.add('fly');A.whoosh();
+  flight=bird.animate([{transform:`translate(${bx}px,${by}px)`},{transform:`translate(${mx}px,${my}px)`,easing:'ease-in'},{transform:`translate(${x}px,${y}px)`}],{duration:800,easing:'ease-out',fill:'forwards'});
+  bx=x;by=y;const f=flight;f.onfinish=()=>{bird.classList.remove('fly');A.chirp();bird.style.transform=`translate(${x}px,${y}px)`;f.cancel();if(flight===f)flight=null;done()};f.oncancel=()=>done()});
+const peck=()=>(A.peck(),reduce)?Promise.resolve():bi.animate([{transform:'none'},{transform:'translateY(5px) rotate(-22deg)'},{transform:'none'}],{duration:200,iterations:3}).finished.catch(()=>{});
+const hop=()=>(A.chirp(),reduce)?0:bi.animate([{transform:'none'},{transform:'translateY(-22px)'},{transform:'none'}],{duration:320,iterations:2,easing:'ease-out'});
+// particles
+$('#fx').innerHTML=Array.from({length:18},(_,i)=>`<i style="left:${(i*53)%100}%;animation-duration:${6+(i*7)%6}s;animation-delay:-${(i*1.3).toFixed(1)}s"></i>`).join('');
+const setSeason=s=>{stage.className=stage.className.replace(/\bs-\w+/,'s-'+s)};
+// counters
+const fmt=n=>n.toLocaleString('en-US');
+const countEl=el=>{const to=+el.dataset.count,pre=el.dataset.pre||'',post=el.dataset.post||'';if(reduce){el.textContent=pre+fmt(to)+post;return}const t0=performance.now(),D=1200;const step=now=>{const q=Math.min(1,(now-t0)/D),e=1-(1-q)**3;el.textContent=pre+fmt(Math.round(to*e))+post;if(q<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const count=card=>card.querySelectorAll('[data-count]').forEach(el=>{if(!el.closest('.seed'))countEl(el)});
+// static bits
+$('#seats').innerHTML=Array.from({length:100},(_,i)=>`<i class="${i<93?'p':''}" style="transition-delay:${(i*12)}ms"></i>`).join('');
+// story engine
+const cards=$$('.card');
+$('#bar').innerHTML=cards.map(()=>'<div class="seg"><i></i></div>').join('');
+const segs=$$('.seg');
+let cur=-1;const doneCards=new Set();
+const PACE=1.5; // every scene stays on screen 1.5x longer
+const run=(i,ms)=>{const f=segs[i].firstChild;f.style.animation='none';f.style.width='0';void f.offsetWidth;f.style.width='';f.style.animation=`fill ${Math.round(ms*PACE)}ms linear forwards`};
+const finish=(id,ms=6000)=>{doneCards.add(id);const k=cards.findIndex(c=>c.id===id);if(k===cur){$('#tap').style.visibility='visible';if(k<cards.length-1)run(k,ms)}};
+const transFx=()=>{if(reduce)return;
+  const fr=$('#tframe');fr.classList.remove('go');void fr.offsetWidth;fr.classList.add('go');
+};
+const show=n=>{n=Math.max(0,Math.min(cards.length-1,n));const prev=cur;cur=n;if(prev>=0&&prev!==n)transFx();
+  cards.forEach((c,k)=>{c.classList.toggle('on',k===n);c.classList.toggle('back',k<n)});
+  segs.forEach((s,k)=>{s.classList.toggle('done',k<n);const f=s.firstChild;f.style.animation='none';f.style.width=k<n?'100%':'0'});
+  const c=cards[n];setSeason(c.dataset.season);A.mood(n>=cards.length-2?'slow':'sun');
+  const nt=c.dataset.night!==undefined;stage.classList.toggle('night',nt);if(nt!==(night>.5))tweenMode(nt?1:0);
+  bi.classList.toggle('sleep',c.id==='weekend');
+  const owl=c.id==='owls';if(owl!==bi.classList.contains('owl')){bi.classList.toggle('owl',owl);if(owl)setTimeout(()=>{if(cards[cur].id==='owls')A.hoot()},1100)}
+  const waits=c.dataset.wait!==undefined&&!doneCards.has(c.id);
+  $('#tap').style.visibility=(n===0||(c.dataset.wait!==undefined&&!waits))?'visible':'hidden';
+  count(c);setTimeout(()=>flyTo(c.querySelector('[data-perch]')),prev<0?0:180);
+  if(c.id==='seasons')pickSeason(0);
+  if(c.id==='end')fwShow();
+  if(!waits&&n<cards.length-1)run(n,+(c.dataset.d||7000));
+  try{history.replaceState(null,'','#'+c.id)}catch(e){}};
+segs.forEach((s,k)=>s.firstChild.addEventListener('animationend',()=>{if(k===cur)show(cur+1)}));
+const pause=on=>stage.classList.toggle('paused',on);
+let downAt=0,downX=0;
+const FWC=['#ffd89a','#f07a9a','#fdf3e6','#e793b4','#9fd6ff'];
+const burst=(x,y)=>{if(reduce)return;const fw=$('#fw'),h=stage.clientHeight,col=FWC[Math.floor(Math.random()*FWC.length)];
+  const r=document.createElement('i');r.style.cssText=`left:${x-3}px;top:${h-200}px;background:${col}`;fw.appendChild(r);A.pop();
+  r.animate([{transform:'none'},{transform:`translateY(${y-(h-200)}px)`}],{duration:520,easing:'cubic-bezier(.2,.7,.4,1)'}).finished.then(()=>{r.remove();
+    const n=16,R=50+Math.random()*30;for(let k=0;k<n;k++){const a=k/n*Math.PI*2,q=document.createElement('i');q.style.cssText=`left:${x-3}px;top:${y-3}px;background:${k%3?col:'#fff'}`;fw.appendChild(q);
+      q.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*R}px,${Math.sin(a)*R+18}px)`,opacity:0}],{duration:1000,easing:'steps(7)'}).finished.then(()=>q.remove())}}).catch(()=>r.remove())};
+let fwTimer=0;const fwShow=()=>{clearInterval(fwTimer);if(reduce)return;const w=stage.clientWidth,rnd=()=>[40+Math.random()*(w-80),90+Math.random()*170];
+  [300,900,1500].forEach(d=>setTimeout(()=>{if(cards[cur].id==='end')burst(...rnd())},d));
+  fwTimer=setInterval(()=>{if(cards[cur].id!=='end'){clearInterval(fwTimer);return}if(!stage.classList.contains('paused'))burst(...rnd())},3200)};
+stage.addEventListener('pointerdown',e=>{if(cards[cur]&&cards[cur].id==='end'&&!e.target.closest('button,input,[data-ui],a')){const r=stage.getBoundingClientRect();burst(e.clientX-r.left,e.clientY-r.top);return}},true);
+stage.addEventListener('pointerdown',e=>{if(cards[cur]&&cards[cur].id==='end')return;if(e.target.closest('button,input,[data-ui]'))return;downAt=Date.now();downX=e.clientX;pause(true)});
+stage.addEventListener('pointerup',e=>{if(!downAt||cards[cur].id==='end'){downAt=0;return}const quick=Date.now()-downAt<260;downAt=0;pause(false);if(!quick)return;const r=stage.getBoundingClientRect();(downX-r.left)<r.width*.33?show(cur-1):show(cur+1)});
+stage.addEventListener('pointercancel',()=>{downAt=0;pause(false)});
+addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='ArrowRight')show(cur+1);else if(e.key==='ArrowLeft')show(cur-1);else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();pause(!stage.classList.contains('paused'))}});
+$('#pp').addEventListener('click',()=>pause(!stage.classList.contains('paused')));
+const sound=()=>{const on=A.toggle();$('#snd').setAttribute('aria-pressed',on);$('#sndIntro').textContent=on?'Music is on':'Turn the music on';if(on)A.chirp()};
+$('#snd').addEventListener('click',sound);
+$('#sndIntro').addEventListener('click',sound);
+addEventListener('keydown',e=>{if(e.key==='m'||e.key==='M')sound()});
+// 1. guess slider
+const slide=$('#slide');let locked=false;
+slide.addEventListener('input',()=>{if(locked)return;$('#gv').textContent=slide.value;$('#mYou').style.left=(slide.value/5)+'%'});
+$('#lock').addEventListener('click',()=>{if(locked)return;locked=true;slide.disabled=true;$('#lock').hidden=true;const g=+slide.value,d=Math.abs(g-272);
+  A.ding();$('.guess').classList.add('revealed');const gv=$('#gv');gv.dataset.count=272;gv.style.color='var(--main)';countEl(gv);
+  $('#gmsg').textContent=d<=20?`Spot on! You were only ${d} away.`:d<=70?`Not bad: ${d} away. 272 students learned in Journey this year.`:`${g>272?'Fewer':'More'} than you thought: 272 students learned in Journey this year.`;
+  finish('students')});
+// 2. pecking seeds
+$$('.seed').forEach(b=>b.addEventListener('click',async()=>{if(b.classList.contains('open')||b.dataset.busy)return;b.dataset.busy=1;const pile=b.querySelector('.pile');await flyTo(pile);await peck();A.ding();b.classList.add('open');countEl(b.querySelector('.num'));
+  if($$('.seed.open').length===3)finish('peck');setTimeout(()=>{if(cards[cur].id==='peck'&&birdAt===pile)flyTo(null)},700)}));
+// 3. Journey 2
+$('#wave').addEventListener('click',async()=>{const box=$('#j2box');if(box.classList.contains('bye')||box.dataset.busy)return;box.dataset.busy=1;$('#wave').hidden=true;
+  await flyTo($('#pwr'));await peck();A.boop();$('#crt').classList.add('off');
+  setTimeout(()=>{A.ding();box.classList.add('bye');finish('j2');setTimeout(()=>{if(cards[cur].id==='j2')flyTo(null)},600)},reduce?0:850)});
+// 4. grant stamp
+$('#stampBtn').addEventListener('click',async()=>{const gb=$('#grantbox');if(gb.classList.contains('stamped'))return;$('#stampBtn').hidden=true;await flyTo(gb);await peck();gb.classList.add('stamped');setTimeout(A.stamp,reduce?0:200);finish('grant');setTimeout(()=>{if(cards[cur].id==='grant')flyTo(null)},700)});
+// 5. eggs
+$$('.egg').forEach(b=>b.addEventListener('click',async()=>{if(b.classList.contains('open')||b.dataset.busy)return;b.dataset.busy=1;await flyTo(b.querySelector('.eggsvg'));await peck();A.crack();b.classList.add('shake');
+  setTimeout(()=>{A.ding();b.classList.add('open');if($$('.egg.open').length===2)finish('apps');if(birdAt&&b.contains(birdAt))flyTo(null)},reduce?0:620)}));
+// 6. quarter quiz
+let qi=0,qscore=0,qlock=false;
+const askQ=()=>{$('#qtext').textContent=QUIZ[qi][0];$('#qn').textContent=`${qi+1} / ${QUIZ.length}`;$('#qmsg').textContent='';$$('.qb').forEach(b=>b.className='qb');qlock=false};
+askQ();
+$$('.qb').forEach(b=>b.addEventListener('click',()=>{if(qlock)return;qlock=true;const right=QUIZ[qi][1],ok=+b.dataset.q===right;if(ok)qscore++;ok?A.ding():A.boop();
+  $$('.qb').forEach(o=>o.classList.add(+o.dataset.q===right?'right':'wrong'));
+  $('#qmsg').textContent=ok?'Yes! Q'+right+'.':'It was Q'+right+'.';
+  setTimeout(()=>{qi++;if(qi<QUIZ.length)askQ();else{$('#qtext').textContent=`You got ${qscore} of ${QUIZ.length} right.`;$('#qmsg').textContent=qscore===4?'You clearly read every status report.':qscore>=2?'Nicely done. The next card walks through all four seasons.':'No worries: the next card walks through all four seasons.';finish('quarter')}},reduce?600:1300)}));
+// 7. seasons
+const pickSeason=i=>{const[s,t,items]=SEASONS[i];setSeason(s);$('#sTitle').textContent=t;$('#sList').innerHTML=items.map(x=>`<li>${x}</li>`).join('');$$('.tab').forEach((b,k)=>b.setAttribute('aria-selected',k===i))};
+$$('.tab').forEach(b=>b.addEventListener('click',()=>{pickSeason(+b.dataset.s);if(cards[cur].id==='seasons')run(cur,12000)}));
+// 8. weekend bird
+$('#wake').addEventListener('click',()=>{bi.classList.remove('sleep');hop();$('#wake').textContent="It's Saturday. Let it sleep.";setTimeout(()=>{if(cards[cur].id==='weekend')bi.classList.add('sleep')},1800)});
+// 9. game
+const field=$('#field');let gOn=false,gScore=0,gTimer=0,gSpawn=0;
+const endGame=()=>{gOn=false;A.ding();clearInterval(gSpawn);clearInterval(gTimer);field.querySelectorAll('.px').forEach(p=>p.remove());$('#gcenter').style.display='';
+  $('#gtxt').textContent=`You caught ${gScore} in 10 seconds. In Q3 alone, the Tech Team shipped 156 new things to Journey.`;$('#gstart').textContent='Play again';finish('game',9000)};
+$('#gstart').addEventListener('click',()=>{if(gOn)return;gOn=true;gScore=0;let left=10;$('#gs').textContent=0;$('#gt').textContent=left;$('#gcenter').style.display='none';pause(false);
+  const fh=field.clientHeight;
+  gSpawn=setInterval(()=>{const p=document.createElement('i');const gold=Math.random()<.14;p.className='px'+(gold?' gold':'');p.dataset.v=gold?3:1;p.innerHTML=EGG2;p.style.left=Math.round(8+Math.random()*(field.clientWidth-44))+'px';const dur=1.6+Math.random()*1.2;p.style.animationDuration=dur+'s';p.style.setProperty('--fh',fh+'px');p.addEventListener('animationend',()=>p.remove());field.appendChild(p)},380);
+  gTimer=setInterval(()=>{left--;$('#gt').textContent=left;if(left<=0)endGame()},1000)});
+field.addEventListener('pointerdown',e=>{const p=e.target.closest('.px');e.stopPropagation();if(!p||!gOn)return;e.preventDefault();A.pop();const v=+p.dataset.v||1;gScore+=v;$('#gs').textContent=gScore;const fr=field.getBoundingClientRect(),pr=p.getBoundingClientRect();const s=document.createElement('span');s.className='plus';s.textContent='+'+v;s.style.left=(pr.left-fr.left)+'px';s.style.top=(pr.top-fr.top)+'px';s.addEventListener('animationend',()=>s.remove());field.appendChild(s);p.remove()});
+// finale
+$('#again').addEventListener('click',()=>show(0));
+// layout
+const relayout=()=>{drawForest();if(cur>=0)flyTo(birdAt,true)};
+const ro=new ResizeObserver(relayout);ro.observe(stage);
+drawForest();
+addEventListener('hashchange',()=>{const k=cards.findIndex(c=>'#'+c.id===location.hash);if(k>=0&&k!==cur)show(k)});
+const start=cards.findIndex(c=>'#'+c.id===location.hash);
+show(start>0?start:0);
+}
+</script>
+</body>
+</html>
